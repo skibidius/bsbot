@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fafafc" />
-    <meta name="description" content="Orbit управляет бойцом в Brawl Stars из Chrome. Подключение Android по USB, калибровка и обработка видео на вашем компьютере." />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="description" content="Orbit управляет бойцом в Brawl Stars из Chrome. Для Android с подключением по USB." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com/AngelFireLA/BrawlStarsBotMaking/4adcb5f0e043e8376d55e993c620e12820565229/models/; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" href="./orbit.webp" as="image" />
     <title>Orbit — Автопилот для Brawl Stars</title>
-    <script type="module" crossorigin src="./assets/index-AeDQ89pf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cikq82oo.css">
+    <script type="module" crossorigin src="./assets/index-BMLEns7n.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrKjCoP2.css">
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -55,6 +55,8 @@
       </symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
       <symbol id="exit" viewBox="0 0 24 24"><path d="M12 3v9m-6.1-6a9 9 0 1 0 12.2 0"/></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M4.5 20v-6m7.5 6V4m7.5 16V9" stroke-width="3.15" stroke-linecap="round"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.45"/></symbol>
       <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6 5h13v13"/></symbol>
     </svg>
     <header class="masthead">
@@ -64,7 +66,9 @@
           <button type="button" class="help-button" id="help" aria-label="Как подключить телефон">
             <svg class="icon"><use href="#question"/></svg><span>Как подключить</span>
           </button>
+          <button type="button" class="help-button" id="history" aria-label="Статистика"><svg class="icon"><use href="#chart"/></svg><span>Статистика</span></button>
           <div class="split"></div>
+          <button type="button" id="language" class="icon-btn" aria-label="English" title="English">EN</button>
           <button type="button" id="settings" class="icon-btn" aria-label="Настройки" title="Настройки"><svg class="icon"><use href="#sliders"/></svg></button>
           <div class="theme" role="group" aria-label="Оформление">
             <button type="button" id="light" aria-label="Светлая тема" title="Светлая тема"><svg class="icon"><use href="#sun"/></svg></button>
@@ -105,10 +109,31 @@
           </div>
         </div>
         <div class="intro">
-          <h1 id="headline">Brawl Stars <span>на автопилоте</span></h1>
-          <p>Подключите Android по USB. Orbit сам настроит<br class="wide-break"/> управление и сыграет за вас прямо из Chrome.</p>
+          <h1 id="headline">Brawl Stars</h1>
+          <div class="setup">
+            <label for="launch"><span id="mode-label">Режим</span>
+              <select id="launch">
+                <option value="solo">Одиночное столкновение</option>
+                <option value="match">Выбранный в игре</option>
+                <option value="practice">Против ботов</option>
+                <option value="training">Тренировочная пещера</option>
+                <option value="wait">Без запуска боя</option>
+              </select>
+              <svg class="icon"><use href="#down"/></svg>
+            </label>
+            <label for="hero"><span id="hero-label">Боец</span>
+              <select id="hero"><option value="">Текущий боец</option></select>
+              <svg class="icon"><use href="#down"/></svg>
+            </label>
+            <label for="rounds"><span id="rounds-label">Боёв</span>
+              <select id="rounds">
+                <option>1</option><option>3</option><option>5</option><option>10</option>
+              </select>
+              <svg class="icon"><use href="#down"/></svg>
+            </label>
+          </div>
           <button type="button" id="connect" class="primary">
-            <svg class="icon"><use href="#usb"/></svg><span>Подключить телефон</span>
+            <svg class="icon"><use href="#usb"/></svg><span>Подключить и начать</span>
           </button>
           <button type="button" class="text-btn" id="other-device" hidden>Выбрать другой телефон</button>
           <p id="support" role="status" hidden></p>
@@ -121,7 +146,7 @@
             <p class="device-name" id="device-name"></p>
             <h1 id="status" aria-live="polite"></h1>
           </div>
-          <button id="disconnect" class="subtle" type="button"><svg class="icon"><use href="#exit"/></svg>Отключить</button>
+          <button id="disconnect" class="subtle" type="button"><svg class="icon"><use href="#exit"/></svg><span>Отключить</span></button>
         </div>
         <div class="screen" id="screen">
           <canvas id="preview" aria-label="Экран Brawl Stars"></canvas>
@@ -130,14 +155,15 @@
         </div>
         <div class="metrics">
           <span id="rate">— FPS</span><span id="compute">Анализ —</span><span id="targets">Цели —</span>
-          <span id="shots">Атаки —</span>
+          <span id="shots">Атаки —</span><span id="engine">—</span><span id="score">Бои 0</span>
         </div>
         <div class="session-controls" id="normal-actions">
-          <button type="button" class="primary" id="start-game" hidden><svg class="icon"><use href="#play"/></svg>Начать бой</button>
+          <button type="button" class="subtle" id="train" hidden><svg class="icon"><use href="#target"/></svg><span>Тренировка</span></button>
+          <button type="button" class="primary" id="start-game" hidden><svg class="icon"><use href="#play"/></svg><span>Начать бой</span></button>
           <button type="button" class="primary" id="toggle">
             <svg class="icon"><use href="#pause"/></svg><span>Пауза</span>
           </button>
-          <button type="button" class="subtle" id="customize"><svg class="icon"><use href="#target"/></svg>Калибровка</button>
+          <button type="button" class="subtle" id="customize"><svg class="icon"><use href="#target"/></svg><span>Калибровка</span></button>
         </div>
         <div hidden class="session-controls" id="manual-actions">
           <button type="button" class="primary" id="apply" disabled>Сохранить</button>
@@ -147,10 +173,6 @@
         <p id="session-hint"></p>
       </section>
     </main>
-    <footer class="wrap">
-      <span class="privacy"><svg class="icon"><use href="#lock"/></svg>Видео остаётся на компьютере</span>
-      <span>Supercell запрещает ботов. <a href="https://supercell.com/en/safe-and-fair-play/" target="_blank" rel="noopener noreferrer">Риск блокировки<svg class="icon"><use href="#ext"/></svg></a></span>
-    </footer>
     <dialog id="dialog" aria-labelledby="dialog-title">
       <div class="dialog-body">
         <button type="button" class="icon-btn" id="dismiss" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
