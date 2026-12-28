@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fafafc" />
     <meta name="description" content="Orbit управляет бойцом в Brawl Stars из Chrome. Для Android с подключением по USB." />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com/AngelFireLA/BrawlStarsBotMaking/4adcb5f0e043e8376d55e993c620e12820565229/models/; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.brawlify.com/brawlers/borderless/; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://raw.githubusercontent.com/AngelFireLA/BrawlStarsBotMaking/4adcb5f0e043e8376d55e993c620e12820565229/models/; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" href="./orbit.webp" as="image" />
     <title>Orbit — Автопилот для Brawl Stars</title>
-    <script type="module" crossorigin src="./assets/index-BSB8AVRE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DrKjCoP2.css">
+    <script type="module" crossorigin src="./assets/index-DLbA-3XH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0sY6KZH.css">
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -55,6 +55,9 @@
       </symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
       <symbol id="exit" viewBox="0 0 24 24"><path d="M12 3v9m-6.1-6a9 9 0 1 0 12.2 0"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="auto" viewBox="0 0 24 24"><path d="M3 7h3c4 0 6 10 11 10h4m-4-4 4 4-4 4M3 17h3c1.4 0 2.5-.8 3.2-1.6m5.4-7.3C15.3 7.4 16.1 7 17 7h4m-4-4 4 4-4 4"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><path d="M10 18.5h4"/></symbol>
       <symbol id="chart" viewBox="0 0 24 24"><path d="M4.5 20v-6m7.5 6V4m7.5 16V9" stroke-width="3.15" stroke-linecap="round"/></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="2.45"/></symbol>
       <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6 5h13v13"/></symbol>
@@ -122,7 +125,9 @@
               <svg class="icon"><use href="#down"/></svg>
             </label>
             <label for="hero"><span id="hero-label">Боец</span>
-              <select id="hero"><option value="">Текущий боец</option></select>
+              <button type="button" id="hero" aria-haspopup="dialog" aria-labelledby="hero-label hero-current">
+                <span id="hero-current">Текущий боец</span>
+              </button>
               <svg class="icon"><use href="#down"/></svg>
             </label>
             <label for="rounds"><span id="rounds-label">Боёв</span>
@@ -146,6 +151,7 @@
             <p class="device-name" id="device-name"></p>
             <h1 id="status" aria-live="polite"></h1>
           </div>
+          <div class="session-score"><span id="active-name"></span><strong id="active-total"></strong></div>
           <button id="disconnect" class="subtle" type="button"><svg class="icon"><use href="#exit"/></svg><span>Отключить</span></button>
         </div>
         <div class="screen" id="screen">
