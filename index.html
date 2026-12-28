@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafc" />
+    <meta name="description" content="Orbit управляет бойцом в Brawl Stars из Chrome. Подключение Android по USB, калибровка и обработка видео на вашем компьютере." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="preload" href="./orbit.webp" as="image" />
+    <title>Orbit — Автопилот для Brawl Stars</title>
+    <script type="module" crossorigin src="./assets/index-AeDQ89pf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cikq82oo.css">
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+      <symbol id="orbit" viewBox="0 0 48 48">
+        <g transform="rotate(-32 24 24)" fill="currentColor">
+          <path d="M8.5 22.75a15.55 15.55 0 0 1 31 0c-4.8 3.9-26.2 3.9-31 0M10.7 31.7c6.3 2.5 20.3 2.5 26.6 0a15.4 15.4 0 0 1-26.6 0"/>
+          <path d="M6.3 19.7C-11 33.25 59 33.25 41.7 19.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.3"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20.9 14.3A9.25 9.25 0 0 1 9.7 3.1a9.14 9.14 0 1 0 11.2 11.2Z"/>
+      </symbol>
+      <symbol id="question" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.4"/><path d="M9.3 9a2.8 2.8 0 1 1 4.06 2.5c-1 .55-1.36 1.14-1.36 2.1M12 17h.01"/>
+      </symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+      </symbol>
+      <symbol id="usb" viewBox="0 0 24 24">
+        <path d="M12 19V5m0 12-5-3v-3m5 3 5-3V8"/>
+        <path fill="currentColor" stroke="none" d="M12 1.2 15.2 6H8.8zM15 5.3h4v4h-4z"/>
+        <circle fill="currentColor" stroke="none" cx="7" cy="9.8" r="2.05"/>
+        <circle fill="currentColor" stroke="none" cx="12" cy="20" r="2.6"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/>
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <rect x="5" y="4" width="5" height="16" rx="1.8"/><rect x="14" y="4" width="5" height="16" rx="1.8"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path stroke="none" fill="currentColor" d="M6 5a2 2 0 0 1 3-1.7L21 10.4a1.9 1.9 0 0 1 0 3.2L9 20.7A2 2 0 0 1 6 19z"/>
+      </symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.2"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M12 3v9m-6.1-6a9 9 0 1 0 12.2 0"/></symbol>
+      <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M6 5h13v13"/></symbol>
+    </svg>
+    <header class="masthead">
+      <div class="topbar wrap">
+        <div class="logo"><svg aria-hidden="true"><use href="#orbit"/></svg>Orbit</div>
+        <nav aria-label="Инструменты">
+          <button type="button" class="help-button" id="help" aria-label="Как подключить телефон">
+            <svg class="icon"><use href="#question"/></svg><span>Как подключить</span>
+          </button>
+          <div class="split"></div>
+          <button type="button" id="settings" class="icon-btn" aria-label="Настройки" title="Настройки"><svg class="icon"><use href="#sliders"/></svg></button>
+          <div class="theme" role="group" aria-label="Оформление">
+            <button type="button" id="light" aria-label="Светлая тема" title="Светлая тема"><svg class="icon"><use href="#sun"/></svg></button>
+            <button type="button" id="dark" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon"><use href="#moon"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="welcome" class="welcome" aria-labelledby="headline">
+        <div class="product" aria-hidden="true">
+          <div class="device">
+            <div class="cable">
+              <svg viewBox="0 0 730 280" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <path id="cord" d="M1 22C160 22 207 22 274 107S395 228 498 228H731"/>
+                </defs>
+                <use href="#cord" stroke="#b8bac0" stroke-width="17"/>
+                <use href="#cord" stroke="#dddddf" stroke-width="15" transform="translate(0 -1)"/>
+                <use href="#cord" stroke="#fafafa" stroke-width="9" transform="translate(0 -2)"/>
+                <use href="#cord" stroke="#f0f0f1" stroke-width="5" transform="translate(0 1.8)"/>
+              </svg>
+              <span class="strain"></span><span class="plug"></span>
+            </div>
+            <div class="key key-one"></div><div class="key key-two"></div><div class="key key-three"></div>
+            <div class="rim">
+              <div class="glass">
+                <div class="wallpaper">
+                  <div class="lens"></div>
+                  <svg class="symbol"><use href="#orbit"/></svg>
+                  <div class="stick left-stick">
+                    <div class="pad"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg></div>
+                  </div>
+                  <div class="stick right-stick"><div class="pad"><svg class="icon"><use href="#target"/></svg></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="intro">
+          <h1 id="headline">Brawl Stars <span>на автопилоте</span></h1>
+          <p>Подключите Android по USB. Orbit сам настроит<br class="wide-break"/> управление и сыграет за вас прямо из Chrome.</p>
+          <button type="button" id="connect" class="primary">
+            <svg class="icon"><use href="#usb"/></svg><span>Подключить телефон</span>
+          </button>
+          <button type="button" class="text-btn" id="other-device" hidden>Выбрать другой телефон</button>
+          <p id="support" role="status" hidden></p>
+          <noscript>Для подключения включите JavaScript в Chrome на компьютере.</noscript>
+        </div>
+      </section>
+      <section id="console" class="console" aria-labelledby="status" hidden>
+        <div class="console-header">
+          <div>
+            <p class="device-name" id="device-name"></p>
+            <h1 id="status" aria-live="polite"></h1>
+          </div>
+          <button id="disconnect" class="subtle" type="button"><svg class="icon"><use href="#exit"/></svg>Отключить</button>
+        </div>
+        <div class="screen" id="screen">
+          <canvas id="preview" aria-label="Экран Brawl Stars"></canvas>
+          <canvas id="overlay" aria-label="Распознанные цели и кнопки"></canvas>
+          <div id="blank">Ожидаю изображение из Brawl Stars…</div>
+        </div>
+        <div class="metrics">
+          <span id="rate">— FPS</span><span id="compute">Анализ —</span><span id="targets">Цели —</span>
+          <span id="shots">Атаки —</span>
+        </div>
+        <div class="session-controls" id="normal-actions">
+          <button type="button" class="primary" id="start-game" hidden><svg class="icon"><use href="#play"/></svg>Начать бой</button>
+          <button type="button" class="primary" id="toggle">
+            <svg class="icon"><use href="#pause"/></svg><span>Пауза</span>
+          </button>
+          <button type="button" class="subtle" id="customize"><svg class="icon"><use href="#target"/></svg>Калибровка</button>
+        </div>
+        <div hidden class="session-controls" id="manual-actions">
+          <button type="button" class="primary" id="apply" disabled>Сохранить</button>
+          <button type="button" class="subtle" id="automatic">Автоматически</button>
+          <button type="button" class="text-btn" id="discard">Отмена</button>
+        </div>
+        <p id="session-hint"></p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span class="privacy"><svg class="icon"><use href="#lock"/></svg>Видео остаётся на компьютере</span>
+      <span>Supercell запрещает ботов. <a href="https://supercell.com/en/safe-and-fair-play/" target="_blank" rel="noopener noreferrer">Риск блокировки<svg class="icon"><use href="#ext"/></svg></a></span>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-body">
+        <button type="button" class="icon-btn" id="dismiss" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
+        <h2 id="dialog-title"></h2>
+        <div id="dialog-content"></div>
+      </div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
