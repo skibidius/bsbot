@@ -10,8 +10,8 @@
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="preload" href="./orbit.webp" as="image" />
     <title>Orbit — Автопилот для Brawl Stars</title>
-    <script type="module" crossorigin src="./assets/index-pu0wzG35.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CM1BXrMi.css">
+    <script type="module" crossorigin src="./assets/index-C_26X9XD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-aCEKwd1o.css">
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -132,6 +132,7 @@
             </label>
             <label for="rounds"><span id="rounds-label">Боёв</span>
               <select id="rounds">
+                <option id="unlimited" value="0">∞ Без лимита</option>
                 <option>1</option><option>3</option><option>5</option><option>10</option>
               </select>
               <svg class="icon"><use href="#down"/></svg>
@@ -169,6 +170,7 @@
           <button type="button" class="primary" id="toggle">
             <svg class="icon"><use href="#pause"/></svg><span>Пауза</span>
           </button>
+          <button type="button" id="finish-series" class="subtle" hidden>Остановить после боя</button>
           <button type="button" class="subtle" id="customize"><svg class="icon"><use href="#target"/></svg><span>Калибровка</span></button>
         </div>
         <div hidden class="session-controls" id="manual-actions">
